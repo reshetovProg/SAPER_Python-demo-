@@ -1,3 +1,4 @@
+import random
 from config import level_map
 # 0 - пусто
 # 1 - бомба
@@ -32,6 +33,17 @@ def player_step():
         print("некорректное данные")
         player_step()
 
+def generate_bomb(field):
+    size = len(field)
+    count_bombs = int(size*size*0.2)
+    while count_bombs>0:
+        row = random.randint(0,size-1)
+        column = random.randint(0,size-1)
+        if field[row][column]==2:
+            continue
+        field[random.randint(0,size-1)][random.randint(0,size-1)]=2
+        count_bombs-=1
+
 def game():
     global game_level
     try:
@@ -45,8 +57,11 @@ def game():
     field_size = level_map[game_level]
     field = create_field(field_size)
     show_field(field)
-    step=player_step()
-    field[step[0]][step[1]]=1
+    # step=player_step()
+    # field[step[0]][step[1]]=1
+    generate_bomb(field)
+
+    show_field(field)
 
 if __name__ == '__main__':
     game()
